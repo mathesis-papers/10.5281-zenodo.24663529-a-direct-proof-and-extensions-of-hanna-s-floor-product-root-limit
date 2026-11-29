@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 68480,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "59996161e138e6e24308261014b39b1870723c4ace48761f8284fedf76ee6161",
+      "sha256": "59996161e138e6e24308261014b39b1870723c4ace48761f8284fedf76ee6161"
+    },
+    "source": {
+      "bytes": 8435,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "edbb7194264fc2291533f72ec4d8fc558f0266e4458a1b5477f72c479379c103",
+      "sha256": "edbb7194264fc2291533f72ec4d8fc558f0266e4458a1b5477f72c479379c103"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "In the first Comment of OEIS A075885 (revision 28), Paul D. Hanna conjectures that the nth root of his floor-product sum tends to the exponential of a specified logarithmic series. The limit follows from earlier general floor-sum estimates; counting integer thresholds gives a direct proof with logarithmic error at most (1 + log n)/n after normalization. The same count gives the weighted limit in A208060 and the exact radii of the shifted-floor row and antidiagonal generating functions in A207643 and A207644.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "e56370896be2bb94704f41eddd6c8be5c8e0446c",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/e56370896be2bb94704f41eddd6c8be5c8e0446c/D5/S3/ArithSums/HannaA075885FloorGrowth.lean#L305"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 68480,
+      "sha256": "59996161e138e6e24308261014b39b1870723c4ace48761f8284fedf76ee6161",
+      "url": "/api/v1/collected-papers/hanna-a075885/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-11-29T21:31:59.252349073Z",
+    "record": "hanna-a075885",
+    "repository_name": "hanna-a075885",
+    "source": {
+      "bytes": 8435,
+      "sha256": "edbb7194264fc2291533f72ec4d8fc558f0266e4458a1b5477f72c479379c103",
+      "url": "/api/v1/collected-papers/hanna-a075885/files/source?version=2"
+    },
+    "title": "A direct proof and extensions of Hanna's floor-product root limit",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-11-29T21:31:59.252349073Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "hanna-a075885"
+  }
+}

@@ -1,9 +1,25 @@
-# Mathesis paper template
+# A direct proof and extensions of Hanna's floor-product root limit
 
-One repository for one exact Mathesis paper version. This template has no selected paper and no example books.
+**Authors:** Haobo Ma, Wenlin Zhang
 
-Authors can start from the [Mathesis LaTeX manuscript template](docs/layer-mathesis/MANUSCRIPT.md) for papers and short notes. Our own short notes use it as their default reference; sections and length follow the mathematical argument.
+In the first Comment of OEIS A075885 (revision 28), Paul D. Hanna conjectures that the nth root of his floor-product sum tends to the exponential of a specified logarithmic series. The limit follows from earlier general floor-sum estimates; counting integer thresholds gives a direct proof with logarithmic error at most (1 + log n)/n after normalization. The same count gives the weighted limit in A208060 and the exact radii of the shifted-floor row and antidiagonal generating functions in A207643 and A207644.
 
-The upstream books template supplies the machinery; the Mathesis layer supplies the publisher adapter and the [enforced four-zone layout](docs/layer-mathesis/LAYOUT.md).
+- PDF: [frozen public file](paper.pdf)
+- License: CC-BY-4.0
+- Version: 2
+- Mathesis record: [hanna-a075885](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hanna-a075885?version=2)
 
-Use [the publisher pipeline](docs/layer-mathesis/PIPELINE.md) to import a public projection with `bash docs/layer-mathesis/mathesis fill`. It creates the paper record, one bilingual content skeleton and a generated paper README. Upgrade with `tbook template update`; keep preparation run records outside the repository.
+## How to cite
+
+Haobo Ma, Wenlin Zhang (2026). A direct proof and extensions of Hanna's floor-product root limit. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hanna-a075885?version=2
+
+## Statement progress
+
+| Statement | Formalization status | Source | Verification basis |
+|---|---|---|---|
+| Theorem (s1) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/e56370896be2bb94704f41eddd6c8be5c8e0446c/D5/S3/ArithSums/HannaA075885FloorGrowth.lean#L305) | No public receipt |
+| Corollary (s2) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/e56370896be2bb94704f41eddd6c8be5c8e0446c/D5/S3/ArithSums/HannaA075885FloorGrowth.lean#L305) | No public receipt |
+
+## Contributions
+
+Original authors are listed above. Formalization contributors and attribution are retained in `formalization/nodes.json`; repository pull requests do not confer verification or credit. Submit formalization attempts through the Mathesis attempt path described in [CONTRIBUTING.md](CONTRIBUTING.md).

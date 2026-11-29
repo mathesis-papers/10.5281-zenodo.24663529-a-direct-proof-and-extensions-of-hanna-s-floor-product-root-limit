@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A direct proof and extensions of Hanna's floor-product root limit},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Root limits of floor-product sums; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A direct proof and extensions of Hanna's floor-product root limit}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the first Comment of OEIS A075885 (revision 28), Paul D. Hanna conjectures that the \(n\)th root of his floor-product sum tends to the exponential of a specified logarithmic series. The limit follows from earlier general floor-sum estimates; counting integer thresholds gives a direct proof with logarithmic error at most \((1+\log n)/n\) after normalization. The same count gives the weighted limit in A208060 and the exact radii of the shifted-floor row and antidiagonal generating functions in A207643 and A207644.
+\end{abstract}
+
+\section{The conjecture and a quantitative form}
+For integers \(0\le m\le n\), write
+\[
+ P_{n,m}=\prod_{k=1}^{m}\left\lfloor\frac nk\right\rfloor,
+ \qquad P_n=P_{n,n},\qquad a(n)=\sum_{m=0}^{n}P_{n,m}.
+\]
+The empty product is \(1\), so \(a(0)=1\); for example, \(a(5)=46\). Hanna's conjecture \cite[Comments and Formula]{hanna} identifies the limit of \(a(n)^{1/n}\) with \(L=e^c\), where
+\begin{equation}\label{eq:c}
+ c=\sum_{j=1}^{\infty}\frac{\log j}{j(j+1)}.
+\end{equation}
+This is the logarithmic constant recorded in A085361; the Alladi--Grinstead constant is \(L/e\), not \(L\) \cite{constant}.
+The general floor-sum theorem of Bordell\`es, Heyman and Shparlinski \cite[Theorem 2.6]{bhs}, applied to \(f(j)=\log j\), gives the leading term \(nc\) for \(\log P_n\): its mean-square hypothesis holds because \(\sum_{j\le x}(\log j)^2=O(x^{3/2})\). Together with \(P_n\le a(n)\le(n+1)P_n\), this implies Hanna's root limit. The product rearrangement of Oudra \cite[Formula, 18 January 2025]{product} gives a direct route to the sharper bound below. The final factors equal to \(1\) or \(2\) then explain why the sum is asymptotic to \((n/2)P_n\).
+
+Write \(\beta_j=\log(j/(j-1))\) for integers \(j\ge2\), with \(\beta_1=0\). The argument also fits Wintner's mean-value theorem \cite[\S\S5, 9, 20]{wintner}: by \eqref{eq:product}, \(\log P_n\) sums the divisor sums \(\sum_{j\mid m}\beta_j\) over \(m\le n\), and \(\sum_j |\beta_j|/j\) converges. Neither general theorem needs to treat the prefix sum separately.
+Pudaite \cite[Comment, step 2]{pudaite} groups \(P_n\) by the exact multiplicities of the floor quotients. Cloitre \cite[Formula]{cloitre} states \(\lim_{n\to\infty}((n!/n^n)P_n)^{1/n}=e^{c-1}\); Stirling's formula and the same prefix bounds convert this to Hanna's limit.
+
+\begin{theorem}\label{thm:main}
+The series in \eqref{eq:c} converges. For every integer \(n\ge1\),
+\begin{equation}\label{eq:bounds}
+ nc-\log n-1\ \le\ \log P_n\ \le\ nc,
+ \qquad
+ nc-\log n-1\ \le\ \log a(n)\ \le\ nc+\log(n+1).
+\end{equation}
+In particular, \(a(n)^{1/n}\to L\). More precisely, writing \(h=\lfloor n/2\rfloor\) and \(g=\lfloor n/3\rfloor\), we have
+\begin{equation}\label{eq:ratio}
+ 0<n-h+2-\frac{a(n)}{P_n}\le 2^{-(h-g)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For each integer \(q\ge1\), \(\log q=\sum_{j=2}^{q}\beta_j\) by telescoping. Exactly \(\lfloor n/j\rfloor\) of the quotients \(\lfloor n/k\rfloor\), \(1\le k\le n\), are at least \(j\), since this is equivalent to \(k\le n/j\). Thus
+\begin{equation}\label{eq:product}
+ \log P_n=\sum_{j=2}^{n}\beta_j\left\lfloor\frac nj\right\rfloor.
+\end{equation}
+Subtracting successive logarithms gives, for \(N\ge2\),
+\[
+ \sum_{j=2}^{N}\frac{\beta_j}{j}
+ =\sum_{j=1}^{N-1}\frac{\log j}{j(j+1)}+\frac{\log N}{N}.
+\]
+Since \(0<\beta_j\le 1/(j-1)\), the left side converges by comparison with \(\sum_{j\ge2}1/[j(j-1)]\), and the endpoint term vanishes. Hence the limit equals \(c\). With \(\{x\}=x-\lfloor x\rfloor\), equation \eqref{eq:product} now gives
+\[
+ 0\le nc-\log P_n
+ =\sum_{j=2}^{n}\beta_j\{n/j\}+n\sum_{j>n}\frac{\beta_j}{j}
+ \le\log n+1.
+\]
+Indeed, the first sum is at most \(\sum_{j=2}^n\beta_j=\log n\), and the second is at most \(n\sum_{j>n}1/[j(j-1)]=1\). These estimates hold for \(n=1\) with the indicated empty sums. All the factors are positive integers, so \(P_n\le a(n)\le(n+1)P_n\). This proves \eqref{eq:bounds}; division by \(n\) and exponentiation give the stated limit.
+
+For \eqref{eq:ratio}, the factors for \(k>h\) equal \(1\), those for \(g<k\le h\) equal \(2\), and all those for \(k\le h\) are at least \(2\). The \(n-h+1\) prefixes of lengths \(m\ge h\) therefore each contribute \(1\) to \(a(n)/P_n\). For the earlier prefixes, of length \(h-r\) with \(1\le r\le h\), the contribution is the reciprocal of the last \(r\) factors up to \(h\). It equals \(2^{-r}\) for \(r\le h-g\) and is at most \(2^{-r}\) in all cases. The sum of these contributions is at least \(1-2^{-(h-g)}\) and strictly less than \(1\), including when \(h=0\). This proves \eqref{eq:ratio}.
+\end{proof}
+
+\section{Related sequences and proof scope}
+\paragraph{Weighted sums.} For a real \(t\ge1\), set \(a_t(n)=\sum_{m=0}^{n}t^m P_{n,m}\). The summands are nondecreasing in \(m\), so \(t^nP_n\le a_t(n)\le(n+1)t^nP_n\). Applying \eqref{eq:bounds} to \(P_n\) gives \(a_t(n)^{1/n}\to tL\), in particular Hanna's \(2L\) conjecture in A208060 \cite[comment beginning ``Conjecture'']{weighted}. This uses the series in the entry's Name, which gives \(a_2(2)=13\): its Formula instead places \(2^k\) inside the product, yielding \(2^{m(m+1)/2}\) rather than \(2^m\) and the value \(21\) at \(n=2\). Read literally that formula has no finite root limit, since its final term alone has \(n\)th root at least \(2^{(n+1)/2}\).
+
+\paragraph{Shifted floors.} Let
+\[
+ T(r,k)=\prod_{i=1}^{k}(\lfloor r/i\rfloor-1),\qquad
+ Q_r=T(r,\lfloor r/2\rfloor),\qquad
+ d=\sum_{j=2}^{\infty}\frac{\beta_j}{j+1},
+\]
+where \(r\ge0\) is an integer and \(0\le k\le\lfloor r/2\rfloor\). These are the entries and right border of A207645 \cite{triangle}. A shifted factor reaches \(j\) exactly when \(i\le r/(j+1)\), so
+\begin{equation}\label{eq:shift}
+ \log T(r,k)=\sum_{j\ge2}\beta_j\min\!\left(k,\left\lfloor\frac r{j+1}\right\rfloor\right),
+ \qquad \log Q_r\le rd.
+\end{equation}
+For \(Q_r\), the minimum in \eqref{eq:shift} equals \(\lfloor r/(j+1)\rfloor\); dividing by \(r\) gives \(\log Q_r/r\to d\). Indeed, each summand converges and the tail is bounded uniformly by the tail of the convergent series defining \(d\).
+
+\begin{corollary}\label{cor:radii}
+The row and antidiagonal generating functions of A207645, namely A207643 and A207644, have radii \(e^{-d}\) and \(e^{-3d/4}\), respectively. The \(n\)th roots of the right-border entries \(Q_{2n}\) and \(Q_{2n+1}\) both converge to \(e^{2d}\).
+\end{corollary}
+\begin{proof}
+The row sum lies between \(Q_r\) and \((\lfloor r/2\rfloor+1)Q_r\), so its \(r\)th root converges to \(e^d\), giving the radius in the first Comment of A207643 \cite{shifted}. The border sequences A207646 and A207647 use row indices \(2n\) and \(2n+1\) \cite{border}; the stated root limit follows from \(\log Q_r/r\to d\).
+
+Write \(N=n+1\). The nonzero summands of A207644 are \(T(N-k,k)\) with \(0\le k\le\lfloor N/3\rfloor\) \cite[Name and Formula]{diagonal}. Indeed, a product with \(k>(N-k)/2\) contains a zero factor within the entry's summation range. For \(k\ge N/4\), \eqref{eq:shift} bounds \(\log T(N-k,k)\) by \((N-k)d\le3Nd/4\). For \(k\le N/4\), bound the \(j=2\) count by \(k\) and all other counts by \((N-k)/(j+1)\). This gives
+\[
+ \log T(N-k,k)\le \beta_2 k+(d-\beta_2/3)(N-k)\le 3Nd/4.
+\]
+The last affine function increases in \(k\), since
+\(d-\beta_2/3\le\sum_{j\ge3}1/[(j-1)(j+1)]=5/12<\log 2\), and at \(k=N/4\) it equals \(3Nd/4\).
+For the lower bound take \(k=\lfloor N/4\rfloor\) and \(r=N-k=3k+s\), where \(0\le s\le3\). The \(j=2\) threshold count in \(Q_r\) is at most \(k+1\); for \(j\ge3\) it is at most \(k\), since \(r<4(k+1)\). Thus \(T(r,k)\ge Q_r/2\) by \eqref{eq:shift}. As \(r/n\to3/4\), this one summand gives the lower root limit \(e^{3d/4}\); the upper bound and the at most \(n+1\) summands give the matching upper limit. The radius follows from the root test.
+\end{proof}
+
+For A010786, \eqref{eq:bounds} identifies the leading coefficient of \(\log P_n\) as \(c\); it does not determine a second-order coefficient. The comparison with the exponential series in A075885 also gives \(a(n)\le e^n\) term by term. In fact \(c<1\), since \(\beta_j<1/(j-1)\), so \(a(n)/e^n\) decays exponentially.
+
+\paragraph{Ceilings: root growth, not ratio convergence.} Let \(C_n=\prod_{i=1}^n\lceil n/i\rceil\) and let \(B_n\) sum its prefixes, including the empty one. These are A131385 and A075887 \cite{ceiling,ceilingsum}. For integer \(j\ge2\), the number of factors reaching \(j\) is \(\lfloor(n-1)/(j-1)\rfloor\). The same count and sandwich give
+\begin{equation}\label{eq:ceil}
+ C_n^{1/n},\ B_n^{1/n}\ \longrightarrow\ \Lambda=\exp\!\left(\sum_{j\ge2}\frac{\beta_j}{j-1}\right).
+\end{equation}
+The normalized counts converge and are bounded by \(1/(j-1)\). The series in \eqref{eq:ceil} converges by comparison with \(\sum_{j\ge2}(j-1)^{-2}\), and summation by parts identifies it with \(\sum_{j\ge1}\log(j+1)/(j(j+1))\). Subtracting the two successive log products gives
+\begin{equation}\label{eq:ceilratio}
+ \frac{C_{n+1}}{C_n}=\prod_{s\mid n}(1+1/s),
+\end{equation}
+since a floor count changes exactly when \(s=j-1\) divides \(n\). Along primes the ratio tends to \(2\); along powers of \(2\) it is at least \(3\). This refutes the ratio-limit assertion in A131385.
+
+In \(B_n/C_n\), the two last prefixes contribute \(1\) each. A prefix with \(r\) factors missing from the first \(n-1\) contributes at most \(2^{-r}\); for fixed \(r\) equality holds once \(n\) is large, since the last \(r\) of those factors then equal \(2\). The geometric bound and termwise convergence give \(B_n/C_n\to3\). Thus on prime indices \(B_{n+1}/B_n\to2\), while on powers of \(2\) its lower limit is at least \(3\). The literal equivalence \(B_n\sim\Lambda^n\) in A075887 would imply ratio convergence, so it is false; \eqref{eq:ceil} gives the root limit instead.
+
+\paragraph{Proof scope.} The \href{https://github.com/the-omega-institute/trureturing/blob/e56370896be2bb94704f41eddd6c8be5c8e0446c/D5/S3/ArithSums/HannaA075885FloorGrowth.lean#L305}{Lean declaration \texttt{HannaA075885FloorGrowth.result}} proves the positive root limit and the convergent series for its logarithm in \eqref{eq:c}. The quantitative bounds and the weighted, shifted, ceiling and exponential-comparison results are established by the written arguments.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{hanna} P. D. Hanna, OEIS \href{https://oeis.org/history/view?seq=A075885&v=28}{A075885}, entry authored 16 October 2002; revision 28, 16 February 2025.
+\bibitem{constant} E. W. Weisstein, OEIS \href{https://oeis.org/A085361/internal}{A085361}, 25 June 2003, Comments and Formula (including A. Eldar's 27 June 2021 formula).
+\bibitem{wintner} A. Wintner, \emph{Eratosthenian Averages}, Baltimore, 1943, \S\S5, 9, 20, \href{https://archive.org/details/EratosthenianAverages}{digitized edition}.
+\bibitem{bhs} O. Bordell\`es, R. Heyman and I. E. Shparlinski, On a sum involving the Euler function, \href{https://arxiv.org/abs/1808.00188v1}{arXiv:1808.00188v1}, 1 August 2018, Theorem 2.6.
+\bibitem{pudaite} P. R. Pudaite, Comment in OEIS \href{https://oeis.org/A076000/internal}{A076000}, 28 September 2002, step 2 of the integrality proof sketch.
+\bibitem{cloitre} B. Cloitre, Formula in OEIS \href{https://oeis.org/A085291/internal}{A085291}, 15 July 2022.
+\bibitem{product} N. J. A. Sloane and S. Plouffe, OEIS \href{https://oeis.org/A010786/internal}{A010786}, Formula (including contributions by V. Kotesovec and R. Oudra).
+\bibitem{weighted} P. D. Hanna, OEIS \href{https://oeis.org/history/view?seq=A208060&v=13}{A208060}, 23 February 2012, revision 13.
+\bibitem{shifted} P. D. Hanna, OEIS \href{https://oeis.org/A207643/internal}{A207643}, 19 February 2012.
+\bibitem{diagonal} P. D. Hanna, OEIS \href{https://oeis.org/A207644/internal}{A207644}, February 2012.
+\bibitem{triangle} P. D. Hanna, OEIS \href{https://oeis.org/A207645/internal}{A207645}, February 2012.
+\bibitem{border} P. D. Hanna, OEIS \href{https://oeis.org/A207646/internal}{A207646} and \href{https://oeis.org/A207647/internal}{A207647}, 20 February 2012.
+\bibitem{ceiling} H. Fischer, OEIS \href{https://oeis.org/A131385/internal}{A131385}, Formula block by P. D. Hanna, 26 November 2012.
+\bibitem{ceilingsum} P. D. Hanna, OEIS \href{https://oeis.org/A075887/internal}{A075887}, first Comment.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

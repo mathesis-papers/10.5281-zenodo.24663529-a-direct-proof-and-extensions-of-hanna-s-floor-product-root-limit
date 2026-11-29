@@ -1,0 +1,15 @@
+{
+  "id": "hanna-a075885",
+  "revision": 2,
+  "problem_ids": ["hanna-a075885"],
+  "topic": "Hanna's root limit for sums of floor-prefix products",
+  "title": "A direct proof and extensions of Hanna's floor-product root limit",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "In the first Comment of OEIS A075885 (revision 28), Paul D. Hanna conjectures that the nth root of his floor-product sum tends to the exponential of a specified logarithmic series. The limit follows from earlier general floor-sum estimates; counting integer thresholds gives a direct proof with logarithmic error at most (1 + log n)/n after normalization. The same count gives the weighted limit in A208060 and the exact radii of the shifted-floor row and antidiagonal generating functions in A207643 and A207644.",
+  "summary": "The Lean declaration HannaA075885FloorGrowth.result proves the root limit and the convergent series defining its logarithm. Written proofs give the explicit bounds, the weighted and shifted-floor limits, and correct two ceiling-factorial limit assertions.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/e56370896be2bb94704f41eddd6c8be5c8e0446c/D5/S3/ArithSums/HannaA075885FloorGrowth.lean#L305"
+}

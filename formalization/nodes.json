@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:hanna-a075885:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "e56370896be2bb94704f41eddd6c8be5c8e0446c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/e56370896be2bb94704f41eddd6c8be5c8e0446c/D5/S3/ArithSums/HannaA075885FloorGrowth.lean#L305"
+      },
+      "lineage": "collected:hanna-a075885:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hanna-a075885",
+      "scope": "in_scope",
+      "statement": "The series in \\eqref{eq:c} converges. For every integer \\(n\\ge1\\),\n\\begin{equation}\n nc-\\log n-1\\ \\le\\ \\log P_n\\ \\le\\ nc,\n \\qquad\n nc-\\log n-1\\ \\le\\ \\log a(n)\\ \\le\\ nc+\\log(n+1).\n\\end{equation}\nIn particular, \\(a(n)^{1/n}\\to L\\). More precisely, writing \\(h=\\lfloor n/2\\rfloor\\) and \\(g=\\lfloor n/3\\rfloor\\), we have\n\\begin{equation}\n 0<n-h+2-\\frac{a(n)}{P_n}\\le 2^{-(h-g)}.\n\\end{equation}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A direct proof and extensions of Hanna's floor-product root limit",
+      "toolchain": null,
+      "version": 2,
+      "work": "hanna-a075885"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:hanna-a075885:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "e56370896be2bb94704f41eddd6c8be5c8e0446c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/e56370896be2bb94704f41eddd6c8be5c8e0446c/D5/S3/ArithSums/HannaA075885FloorGrowth.lean#L305"
+      },
+      "lineage": "collected:hanna-a075885:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hanna-a075885",
+      "scope": "in_scope",
+      "statement": "The row and antidiagonal generating functions of A207645, namely A207643 and A207644, have radii \\(e^{-d}\\) and \\(e^{-3d/4}\\), respectively. The \\(n\\)th roots of the right-border entries \\(Q_{2n}\\) and \\(Q_{2n+1}\\) both converge to \\(e^{2d}\\).",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "A direct proof and extensions of Hanna's floor-product root limit",
+      "toolchain": null,
+      "version": 2,
+      "work": "hanna-a075885"
+    }
+  ]
+}
